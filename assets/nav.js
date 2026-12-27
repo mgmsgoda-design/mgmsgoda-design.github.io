@@ -142,3 +142,17 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',add); else add();
 })();
+
+/* Google Analytics 4 — تثبيت مشترك لكل الصفحات */
+(function(){
+  var ID='G-8JW0EFRM12';
+  if(window.__ga4Loaded) return; window.__ga4Loaded=1;
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){window.dataLayer.push(arguments);}
+  window.gtag=gtag;
+  gtag('js', new Date());
+  gtag('config', ID, {anonymize_ip:true});
+  var s=document.createElement('script');
+  s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+ID;
+  document.head.appendChild(s);
+})();
