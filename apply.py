@@ -17,6 +17,7 @@ import os, re, sys, glob
 
 COUNT = '٣٨٢ قانوناً'
 ITEMS = [
+ ('mawduat.html', 'حصر موضوعات القضايا'),
  ('qawanin-istisnaiya.html', 'القوانين الخاصة والاستثنائية'),
  ('qanun-madani.html', 'القانون المدني'),
  ('qanun-tijari.html', 'القانون التجاري'),
@@ -84,7 +85,7 @@ def add_downloads(root):
 def main():
     root = os.getcwd()
     # 1) الملفات
-    must = ['qawanin.html', 'qawanin-istisnaiya.html'] + [h for h, _ in ITEMS]
+    must = ['qawanin.html', 'qawanin-istisnaiya.html', 'mawduat.html'] + [h for h, _ in ITEMS]
     missing = [f for f in must if not os.path.exists(os.path.join(root, f))]
     if missing:
         print('ناقص:', ', '.join(missing[:10]))
@@ -110,7 +111,9 @@ def main():
 
     # 3) sitemap
     sm = os.path.join(root, 'sitemap.xml')
-    new_urls = sorted(set(os.path.basename(p) for p in glob.glob(os.path.join(root, 'qanun-*.html'))) | {'qawanin.html'})
+    new_urls = sorted(set(os.path.basename(p) for p in glob.glob(os.path.join(root, 'qanun-*.html')))
+                      | set(os.path.basename(p) for p in glob.glob(os.path.join(root, 'mawdu-*.html')))
+                      | {'qawanin.html', 'qawanin-istisnaiya.html', 'mawduat.html'})
     if os.path.exists(sm):
         s = open(sm, encoding='utf-8').read()
         have = set(re.findall(r'<loc>[^<]*/([^<]+)</loc>', s))
