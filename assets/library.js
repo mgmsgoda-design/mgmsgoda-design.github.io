@@ -122,7 +122,7 @@
     return {name:name,num:num};
   }
   function initTopic(){
-    var links=[].slice.call(document.querySelectorAll('a[href^="naqd.html#j"]'));
+    var links=[].slice.call(document.querySelectorAll('main a[href^="naqd.html#j"]'));
     if(!links.length) return;
     links.forEach(function(a){
       var b=mkBtn('انسخ للمذكرة');
@@ -158,7 +158,7 @@
           });
           L.push('');
         }
-        var links2=[].slice.call(document.querySelectorAll('a[href^="naqd.html#j"]'));
+        var links2=[].slice.call(document.querySelectorAll('main a[href^="naqd.html#j"]'));
         if(links2.length){
           L.push(laws.length?'٢) الأسانيد من أحكام النقض':'١) الأسانيد من أحكام النقض');
           var jobs=links2.map(function(a){ return sanadData(a); });
