@@ -665,3 +665,6 @@ picture>source{display:none}
 
 /* text logo: Changa only here */
 .sidenav-brand span,.foot-name,.site-head .brand-txt,.site-head .brand-name,.hero-txt h1,.hero h1{font-family:'Changa','Tajawal',serif;}
+
+/* سطر الإخلاء الثابت في الفوتر */
+.foot-disc{margin:0 0 10px;font-size:13.5px;line-height:1.9;color:#dfe6f1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:10px 14px;max-width:62em}
