@@ -1,0 +1,56 @@
+/* مكتبة القوانين — ملحق أنماط خفيف فوق site.css */
+.lib-crumb{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.lib-crumb a{color:var(--blue)}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin:8px 0 4px}
+.lib-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;color:inherit;box-shadow:0 10px 24px -26px rgba(23,51,92,.7);transition:.18s}
+.lib-card:hover{text-decoration:none;border-color:#c9b98f;transform:translateY(-2px)}
+.lib-card-no{display:inline-block;font-size:12.5px;color:#856b3c;background:#f3ecdd;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.lib-card h2{font-size:21px;color:var(--navy);margin:0 0 6px}
+.lib-card p{margin:0;font-size:15px;color:#3c4657;line-height:1.8}
+.lib-card-meta{display:block;margin-top:12px;font-size:13px;color:var(--muted)}
+.lib-meta{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:18px 0 0;padding:0}
+.lib-meta div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.lib-meta dt{font-size:12.5px;color:var(--muted)}
+.lib-meta dd{margin:2px 0 0;font-family:'Tajawal',sans-serif;font-weight:700;color:var(--navy);font-size:16px}
+.lib-h2{font-size:22px;color:var(--navy);margin:26px 0 12px}
+.lib-toc{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lib-toc a{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;color:var(--ink)}
+.lib-toc a:hover{text-decoration:none;border-color:#c9b98f}
+.lib-toc a span{font-size:13px;color:var(--muted);font-weight:400}
+.lib-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 6px}
+.lib-tools input{flex:1 1 260px;font:inherit;font-size:15px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fffdf9;color:var(--ink)}
+.lib-tools input:focus{outline:2px solid #c3d5e9;outline-offset:1px}
+.lib-local-toc{margin:10px 0 20px}
+.lib-local-toc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;columns:2;column-gap:22px}
+.lib-local-toc li{break-inside:avoid}
+.lib-local-toc a{font-size:14px;color:#3c4657}
+.lib-toc-l3{padding-inline-start:16px}
+.lib-ch{font-family:'Tajawal',sans-serif;color:var(--navy);margin:30px 0 14px;font-size:21px;border-inline-start:4px solid #c9b98f;padding-inline-start:12px;scroll-margin-top:80px}
+.lib-ch-3{font-size:17.5px;margin:22px 0 10px;border-inline-start-color:#d8e2ee}
+.lib-ch-n{display:block;font-family:'Almarai',sans-serif;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.lib-arts{display:grid;gap:14px;margin-top:14px}
+.lib-art{scroll-margin-top:80px}
+.lib-art[hidden]{display:none}
+.lib-amd{background:#fdf3e3;border:1px solid #efd9b4;color:#8a6520}
+.lib-live{background:#eef4ec;border:1px solid #d6e3d2;color:#3f6b3a}
+.art-note{margin:12px 0 0;font-size:14px;color:#5b5445;background:#f7f1e4;border:1px solid #e8dfcb;border-radius:10px;padding:8px 14px}
+.art-note summary{cursor:pointer;font-weight:700;color:#856b3c}
+.art-note p{margin:8px 0 0;line-height:1.9}
+.lib-gap{margin:6px 0;font-size:14.5px;color:#6b6455;background:#f3eee2;border:1px dashed #d9cfb9;border-radius:10px;padding:10px 14px}
+.lib-gap b{color:#8a3a2a}
+.lib-pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 0;font-size:14px}
+.lib-pager span{color:var(--muted)}
+.lib-pager a{min-width:34px;text-align:center;padding:6px 11px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;color:#3c4657}
+.lib-pager a.on{background:var(--navy);border-color:var(--navy);color:#fdfbf7}
+.lib-pager-end{margin:26px 0 10px}
+.lib-src-line{margin:0;font-size:14.5px}
+@media (max-width:640px){
+  .lib-local-toc ol{columns:1}
+  .lib-ch{font-size:19px}
+  .lib-card{padding:16px 18px}
+}
+@media print{
+  .site-head,.sidenav,.sidenav-veil,.site-foot,.lib-tools,.lib-pager,.lib-local-toc{display:none!important}
+  .art{border:0;box-shadow:none;padding:0 0 10px;break-inside:avoid}
+  .art-text{background:#fff;border-right:2px solid #999}
+}
