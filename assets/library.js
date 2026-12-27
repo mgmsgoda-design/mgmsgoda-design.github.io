@@ -123,7 +123,8 @@
   }
   function initTopic(){
     var links=[].slice.call(document.querySelectorAll('main a[href^="naqd.html#j"]'));
-    if(!links.length) return;
+    var lawsN=document.querySelectorAll('.lib-meta > div dd a').length;
+    if(!links.length && !lawsN) return;
     links.forEach(function(a){
       var b=mkBtn('انسخ للمذكرة');
       b.addEventListener('click',function(){
