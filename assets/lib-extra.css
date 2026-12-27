@@ -33,3 +33,5 @@
 .memo-fb-act .memo-x{background:#fff}
 main .lib-toc li{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 main .lib-toc li > a{flex:1 1 240px}
+.memo-art-snip{margin:10px 0 2px;padding-top:9px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.9;color:#333c4d}
+.memo-art-more{display:inline-block;margin:4px 0 0;font-size:13px;font-weight:700;color:var(--navy)}
