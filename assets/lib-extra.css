@@ -31,3 +31,5 @@
 .memo-fb-in textarea{width:100%;font-family:'Tajawal',sans-serif;font-size:14px;line-height:1.9;border:1px solid #d9cfb8;border-radius:10px;padding:10px;background:#fbf8f1;color:#17233a;direction:rtl}
 .memo-fb-act{display:flex;gap:8px;margin-top:10px}
 .memo-fb-act .memo-x{background:#fff}
+main .lib-toc li{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+main .lib-toc li > a{flex:1 1 240px}
