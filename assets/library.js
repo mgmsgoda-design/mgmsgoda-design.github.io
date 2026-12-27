@@ -121,6 +121,40 @@
     if(!name){ var c=document.querySelector('.lib-crumb a:last-of-type'); name=c?clean(c.textContent):''; }
     return {name:name,num:num};
   }
+
+  var pageCache={};
+  function fetchPage(u){
+    if(pageCache[u]) return pageCache[u];
+    pageCache[u]=fetch(u).then(function(r){return r.text();}).then(function(h){return new DOMParser().parseFromString(h,'text/html');}).catch(function(){return null;});
+    return pageCache[u];
+  }
+  function artText(doc,id){
+    var art=doc.getElementById(id); if(!art) return '';
+    var box=art.querySelector('.art-text')||art;
+    var ps=[].slice.call(box.querySelectorAll('p')).map(function(p){return clean(p.textContent);}).filter(Boolean);
+    return ps.length?ps.join('\n'):clean(box.textContent);
+  }
+  function enrichArticles(){
+    var links=[].slice.call(document.querySelectorAll('.lib-meta dd a[href*="#"]'));
+    links.forEach(function(a){
+      var href=a.getAttribute('href')||'', page=href.split('#')[0], id=href.split('#')[1];
+      if(!page||!id) return;
+      fetchPage(page).then(function(doc){
+        if(!doc) return;
+        var full=artText(doc,id); if(!full) return;
+        a.setAttribute('data-memo-text',full);
+        var card=a.closest('div'); if(!card) return;
+        if(card.querySelector('.memo-art-snip')) return;
+        var first=full.split('\n')[0];
+        var snip=document.createElement('p'); snip.className='memo-art-snip';
+        snip.textContent=first.length>260?first.slice(0,260)+'…':first;
+        card.appendChild(snip);
+        var more=document.createElement('a'); more.className='memo-art-more'; more.href=href; more.textContent='اقرأ المادة كاملة ←';
+        card.appendChild(more);
+      });
+    });
+  }
+
   function initTopic(){
     var links=[].slice.call(document.querySelectorAll('main a[href^="naqd.html#j"]'));
     var lawsN=document.querySelectorAll('.lib-meta > div dd a').length;
@@ -154,6 +188,8 @@
             if(!as.length && nm){ L.push('- '+nm); }
             as.forEach(function(a){
               L.push('- '+(nm?nm+' — ':'')+clean(a.textContent));
+              var t=a.getAttribute('data-memo-text');
+              if(t){ t.split('\n').forEach(function(ln){ L.push('  '+ln); }); }
               L.push('  '+abs(a.getAttribute('href')));
             });
           });
@@ -207,6 +243,7 @@
   }
   function init(){
     try{ initTopic(); }catch(e){}
+    try{ enrichArticles(); }catch(e){}
     try{ initArticles(); }catch(e){}
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
