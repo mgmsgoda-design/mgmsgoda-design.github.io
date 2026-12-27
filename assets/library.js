@@ -219,7 +219,7 @@
     var lm=lawMeta();
     arts.forEach(function(art){
       var head=art.querySelector('.art-head')||art;
-      var b=mkBtn('انسخ المادة');
+      var b=mkBtn(attr(art,'copy-label')||'انسخ المادة');
       b.addEventListener('click',function(){
         var no=attr(art,'no') || (art.querySelector('.art-no')?clean(art.querySelector('.art-no').textContent):'');
         var law=attr(art,'law') || lm.name;
