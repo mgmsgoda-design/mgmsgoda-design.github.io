@@ -128,3 +128,17 @@
   var qp=new URLSearchParams(location.search).get('q');
   if(qp&&input){input.value=qp;search(qp);}
 })();
+
+/* سطر إخلاء المسؤولية الثابت في الفوتر */
+(function(){
+  function add(){
+    var foot=document.querySelector('footer.site-foot .foot-in')||document.querySelector('footer.site-foot')||document.querySelector('footer');
+    if(!foot||document.querySelector('.foot-disc')) return;
+    var p=document.createElement('p');
+    p.className='foot-disc';
+    p.textContent='المحتوى هنا معلومات قانونية عامة وليس رأياً قانونياً؛ وعلى القارئ التحقق من كل سند من أصله قبل استخدامه في مذكرة.';
+    var note=foot.querySelector('.foot-note');
+    if(note&&note.parentNode) note.parentNode.insertBefore(p,note); else foot.appendChild(p);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',add); else add();
+})();
