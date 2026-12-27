@@ -156,3 +156,27 @@
   s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+ID;
   document.head.appendChild(s);
 })();
+
+/* تحديث عدادات القائمة وإضافة الأقسام الجديدة */
+(function(){
+  function fix(){
+    var map={'١٦ شخصية':'١١٦ شخصية','٣٥ حكماً':'١٢٤١ حكماً','٢٤ عملاً':'٧٠ عملاً'};
+    [].forEach.call(document.querySelectorAll('.snav-n'),function(s){
+      var t=(s.textContent||'').trim();
+      if(map[t]) s.textContent=map[t];
+    });
+    var nav=document.querySelector('.snav-root');
+    if(!nav||nav.querySelector('a[href="/tarikh-qanun.html"]')) return;
+    var sep=nav.querySelector('.snav-sep');
+    function item(href,label){
+      var li=document.createElement('li');
+      var a=document.createElement('a'); a.className='snav-a'; a.href=href; a.textContent=label;
+      li.appendChild(a); return li;
+    }
+    var t=item('/tarikh-qanun.html','التاريخ والقانون');
+    var i=item('/itifaqiyat.html','الاتفاقيات الدولية');
+    if(sep){ nav.insertBefore(t,sep); nav.insertBefore(i,sep); }
+    else { nav.appendChild(t); nav.appendChild(i); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fix); else fix();
+})();
