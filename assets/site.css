@@ -664,4 +664,4 @@ body.nav-locked{overflow:hidden}
 picture>source{display:none}
 
 /* text logo: Changa only here */
-.sidenav-brand span,.foot-name,.site-head .brand-txt,.site-head .brand-name{font-family:'Changa','Tajawal',serif;}
+.sidenav-brand span,.foot-name,.site-head .brand-txt,.site-head .brand-name,.hero-txt h1,.hero h1{font-family:'Changa','Tajawal',serif;}
