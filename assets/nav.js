@@ -166,7 +166,7 @@
       if(map[t]) s.textContent=map[t];
     });
     /* عدّاد لأي بند لسه بلا رقم — الأرقام محسوبة من صفحات الموقع نفسها */
-    var extra={'/akhbar.html':'٧ أخبار','/tarikh-qanun.html':'٧ حقب','/itifaqiyat.html':'١١ اتفاقية'};
+    var extra={'/akhbar.html':'٧ أخبار','/tarikh-qanun.html':'٧ حقب','/itifaqiyat.html':'١١ اتفاقية','/mustalahat.html':'٧٤ مصطلحاً'};
     Object.keys(extra).forEach(function(href){
       var a=document.querySelector('.snav-root a[href="'+href+'"]')||document.querySelector('.snav-root a[href="'+href.replace(/^\//,'')+'"]');
       if(!a||a.querySelector('.snav-n')) return;
@@ -182,6 +182,10 @@
       if(count){ var s=document.createElement('span'); s.className='snav-n'; s.textContent=count; a.appendChild(s); }
       li.appendChild(a); return li;
     }
+    var must=item('/mustalahat.html','المصطلحات القانونية','٧٤ مصطلحاً');
+    var maw=nav.querySelector('a[href="mawad.html"]');
+    if(maw&&maw.closest('li')) maw.closest('li').parentNode.insertBefore(must,maw.closest('li').nextSibling);
+    else if(sep) nav.insertBefore(must,sep); else nav.appendChild(must);
     var t=item('/tarikh-qanun.html','التاريخ والقانون','٧ حقب');
     var i=item('/itifaqiyat.html','الاتفاقيات الدولية','١١ اتفاقية');
     if(sep){ nav.insertBefore(t,sep); nav.insertBefore(i,sep); }
