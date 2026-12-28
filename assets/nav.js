@@ -188,9 +188,11 @@
     else if(sep) nav.insertBefore(must,sep); else nav.appendChild(must);
     var qam=item('/qamus-naqd.html','قاموس مبادئ النقض','١٠٩٧ مبدأً');
     var mwd=item('/mawaid.html','المواعيد والإجراءات','٧ مواعيد');
+    var nmz=item('/namadhij.html','نماذج وصيغ','٥ نماذج');
     var nq=nav.querySelector('a[href="naqd.html"]');
     if(nq&&nq.closest('li')){ nq.closest('li').parentNode.insertBefore(qam,nq.closest('li').nextSibling);
-      qam.parentNode.insertBefore(mwd,qam.nextSibling); }
+      qam.parentNode.insertBefore(mwd,qam.nextSibling);
+      mwd.parentNode.insertBefore(nmz,mwd.nextSibling); }
     else if(sep) nav.insertBefore(qam,sep); else nav.appendChild(qam);
     var t=item('/tarikh-qanun.html','التاريخ والقانون','٧ حقب');
     var i=item('/itifaqiyat.html','الاتفاقيات الدولية','١١ اتفاقية');
