@@ -739,3 +739,9 @@ picture>source{display:none}
 [data-type="research"] .toc a{color:#17335c;text-decoration:none}
 [data-type="research"] .cmp{border:1px solid #e3e0d8;border-radius:12px;overflow:hidden}
 [data-type="research"] .prose h2{border-inline-start:3px solid #b08d3f;padding-inline-start:12px}
+
+/* بلوك أقسام ساكن في صفحات بدون سايدبار */
+.qlinks{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;max-width:900px;margin:26px auto 0;padding:14px 18px;border-top:1px solid #e3e0d8;font-size:14px}
+.qlinks span{color:#6b7280;font-size:13px}
+.qlinks a{color:#17335c;text-decoration:none;border:1px solid #cfd6e2;border-radius:999px;padding:5px 13px;background:#fff}
+.qlinks a:hover{border-color:#b08d3f}
