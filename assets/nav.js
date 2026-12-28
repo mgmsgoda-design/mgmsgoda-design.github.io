@@ -203,3 +203,16 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',add); else add();
 })();
+
+/* تحديد نوع الصفحة لقالبها الخاص */
+(function(){
+  var u=location.pathname, t='page';
+  if(/^\/naqd\//.test(u)) t='ruling';
+  else if(/^\/qanun\//.test(u)) t='article';
+  else if(/^\/adab-/.test(u)) t='book';
+  else if(/^\/itifaq-/.test(u)) t='treaty';
+  else if(/^\/tarikh-/.test(u)) t='era';
+  else if(/^\/(mawdu|mawduat)/.test(u)) t='topic';
+  else if(/^\/rijalu-/.test(u)) t='person';
+  document.documentElement.setAttribute('data-type',t);
+})();
