@@ -18,6 +18,8 @@
 .srch-box{display:flex;gap:10px;margin:22px 0 8px}
 .srch-box input{flex:1;border:1px solid var(--line);border-radius:14px;padding:15px 18px;font-family:inherit;font-size:17px;background:#fff;color:var(--ink)}
 .srch-box input:focus{outline:2px solid rgba(23,51,92,.25);border-color:var(--navy)}
+.srch-box select{border:1px solid var(--line);border-radius:14px;padding:0 12px;font-family:inherit;font-size:15px;background:#fff;color:var(--navy);cursor:pointer}
+.srch-box select:focus{outline:2px solid rgba(23,51,92,.25);border-color:var(--navy)}
 .srch-hint{color:var(--muted);font-size:14px;margin:6px 0 0}
 .srch-count{font-size:14px;color:var(--muted);margin:18px 0 6px}
 .srch-sec{font-size:18px;color:var(--navy);margin:22px 0 8px}
@@ -44,6 +46,12 @@
 
 <div class="srch-box">
 <input id="srchInput" type="search" placeholder="مثال: إخلاء، نفقة، ميعاد الطعن، حيازة، شيك بدون رصيد" aria-label="ابحث في الموقع" autocomplete="off">
+<select id="srchPath" aria-label="مسار البحث">
+<option value="legal" selected>قانوني</option>
+<option value="history">تاريخ ومعاهدات</option>
+<option value="adab">أدب</option>
+<option value="all">الكل</option>
+</select>
 </div>
 <p class="srch-hint">البحث بيتعامل مع التشكيل وأ/إ/آ وة/ه وى/ي، وبيعرف مرادفات قانونية (إيجار ↔ إخلاء، تعويض ↔ ضرر…).</p>
 <div id="srchResults"></div>
