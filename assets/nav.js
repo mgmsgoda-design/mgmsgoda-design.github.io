@@ -165,16 +165,25 @@
       var t=(s.textContent||'').trim();
       if(map[t]) s.textContent=map[t];
     });
+    /* عدّاد لأي بند لسه بلا رقم — الأرقام محسوبة من صفحات الموقع نفسها */
+    var extra={'/akhbar.html':'٧ أخبار','/tarikh-qanun.html':'٧ حقب','/itifaqiyat.html':'١١ اتفاقية'};
+    Object.keys(extra).forEach(function(href){
+      var a=document.querySelector('.snav-root a[href="'+href+'"]')||document.querySelector('.snav-root a[href="'+href.replace(/^\//,'')+'"]');
+      if(!a||a.querySelector('.snav-n')) return;
+      var s=document.createElement('span'); s.className='snav-n'; s.textContent=extra[href];
+      a.appendChild(s);
+    });
     var nav=document.querySelector('.snav-root');
     if(!nav||nav.querySelector('a[href="/tarikh-qanun.html"]')) return;
     var sep=nav.querySelector('.snav-sep');
-    function item(href,label){
+    function item(href,label,count){
       var li=document.createElement('li');
       var a=document.createElement('a'); a.className='snav-a'; a.href=href; a.textContent=label;
+      if(count){ var s=document.createElement('span'); s.className='snav-n'; s.textContent=count; a.appendChild(s); }
       li.appendChild(a); return li;
     }
-    var t=item('/tarikh-qanun.html','التاريخ والقانون');
-    var i=item('/itifaqiyat.html','الاتفاقيات الدولية');
+    var t=item('/tarikh-qanun.html','التاريخ والقانون','٧ حقب');
+    var i=item('/itifaqiyat.html','الاتفاقيات الدولية','١١ اتفاقية');
     if(sep){ nav.insertBefore(t,sep); nav.insertBefore(i,sep); }
     else { nav.appendChild(t); nav.appendChild(i); }
   }
