@@ -235,3 +235,14 @@
   else if(/^\/abhath-/.test(u)) t='research';
   document.documentElement.setAttribute('data-type',t);
 })();
+
+/* روابط الأقسام الجديدة في الفوتر */
+(function(){
+  function add(){
+    var f=document.querySelector('.foot-nav'); if(!f||f.querySelector('a[href="/mustalahat.html"]')) return;
+    [['/mustalahat.html','المصطلحات'],['/qamus-naqd.html','قاموس المبادئ'],['/mawaid.html','المواعيد'],['/namadhij.html','نماذج وصيغ'],['/asila.html','أسئلة شائعة']].forEach(function(p){
+      var a=document.createElement('a'); a.href=p[0]; a.textContent=p[1]; f.appendChild(a);
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',add); else add();
+})();
