@@ -756,3 +756,13 @@ picture>source{display:none}
 .rel-inline span{color:#6b7280;margin-inline-end:6px}
 .rel-inline a{color:#17335c;text-decoration:none;border-bottom:1px dotted #b08d3f}
 .law-intro{max-width:900px;margin:0 auto 6px;padding:0 18px;font-size:15.5px;line-height:2.05;color:#3f4a5a}
+
+/* تحذيرات المقتطف الآلي المقطوع */
+.mabda-warn{background:#fff4f2;border:1px solid #f0c9c2;border-inline-start:4px solid #c2410c;border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.mabda-warn b{display:block;color:#9a3412;font-size:16px;margin-bottom:6px}
+.mabda-warn p{margin:0;color:#5b4a45;font-size:14.5px;line-height:1.95}
+.mabda-src{font-size:12.8px;color:#9a3412;background:#fff4f2;border:1px dashed #f0c9c2;border-radius:8px;padding:6px 10px;margin:6px 0 20px}
+.qm-top-warn{background:#fff4f2;border:1px solid #f0c9c2;border-radius:14px;padding:14px 18px;margin:18px 0}
+.qm-top-warn b{display:block;color:#9a3412;margin-bottom:6px}
+.qm-top-warn p{margin:0;font-size:14.5px;line-height:1.95;color:#5b4a45}
+.qm-warn{display:inline-block;font-size:12.3px;color:#9a3412;background:#fff4f2;border:1px solid #f0c9c2;border-radius:999px;padding:2px 10px;margin:0 0 8px}
