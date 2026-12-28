@@ -710,3 +710,11 @@ picture>source{display:none}
 [data-type="person"] .page-head .lede{font-size:15.5px;color:#4b5563}
 /* المادة القانونية */
 [data-type="article"] .art-text{background:#f6f1e3;border:1px solid #e6dcc0;border-inline-start:4px solid #b08d3f;border-radius:12px;padding:14px 18px;font-size:16.5px;line-height:2}
+
+/* نص المبدأ داخل صفحات الموضوعات */
+.lib-toc li{display:block;padding:14px 16px;border:1px solid #e3e0d8;border-radius:12px;background:#fff;margin:0 0 10px}
+.lib-toc li>a:first-child{font-weight:700;color:#17335c;text-decoration:none;font-size:15px}
+.mabda-ex{display:block;color:#3f4a5a;font-size:14px;line-height:1.95;margin:6px 0 8px}
+.mabda-none{color:#9a3412}
+.read-j{display:inline-block;font-size:13.5px;color:#17335c;border:1px solid #cfd6e2;border-radius:999px;padding:4px 12px;text-decoration:none}
+.read-j:hover{border-color:#b08d3f}
