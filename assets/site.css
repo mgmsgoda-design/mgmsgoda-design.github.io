@@ -775,5 +775,5 @@ picture>source{display:none}
 .naqd-meta>div{background:#fbfaf6;padding:13px 16px;min-width:0}
 .naqd-meta dt{font-size:12.5px;color:#6b7280;margin:0 0 4px}
 .naqd-meta dd{margin:0;font-size:15.5px;font-weight:700;color:#17335c;overflow-wrap:anywhere;word-break:break-word}
-@media(max-width:860px){.naqd-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.naqd-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.naqd-meta>div:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:420px){.naqd-meta{grid-template-columns:1fr}}
