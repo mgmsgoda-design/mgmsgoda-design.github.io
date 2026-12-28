@@ -218,5 +218,10 @@
   else if(/^\/tarikh-/.test(u)) t='era';
   else if(/^\/(mawdu|mawduat)/.test(u)) t='topic';
   else if(/^\/rijalu-/.test(u)) t='person';
+  else if(/^\/falsafa-/.test(u)) t='philosophy';
+  else if(/^\/mantiq-/.test(u)) t='logic';
+  else if(/^\/manhaj/.test(u)) t='method';
+  else if(/^\/dalil-/.test(u)) t='guide';
+  else if(/^\/abhath-/.test(u)) t='research';
   document.documentElement.setAttribute('data-type',t);
 })();
