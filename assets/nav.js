@@ -180,3 +180,17 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fix); else fix();
 })();
+
+/* شريط البحث الموحّد في الهيدر — على كل صفحة */
+(function(){
+  function add(){
+    var head=document.querySelector('.site-head .head-in');
+    if(!head||head.querySelector('.head-search')) return;
+    var f=document.createElement('form');
+    f.className='head-search'; f.action='/search.html'; f.method='get'; f.setAttribute('role','search');
+    f.innerHTML='<input type="search" name="q" placeholder="ابحث في الموقع…" aria-label="ابحث في الموقع" autocomplete="off"><button type="submit" aria-label="بحث">بحث</button>';
+    var act=head.querySelector('.head-act');
+    if(act) head.insertBefore(f,act); else head.appendChild(f);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',add); else add();
+})();
