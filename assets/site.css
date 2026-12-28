@@ -745,3 +745,13 @@ picture>source{display:none}
 .qlinks span{color:#6b7280;font-size:13px}
 .qlinks a{color:#17335c;text-decoration:none;border:1px solid #cfd6e2;border-radius:999px;padding:5px 13px;background:#fff}
 .qlinks a:hover{border-color:#b08d3f}
+
+/* بلوك ذات صلة */
+.rel-block{background:#fbfaf6;border:1px solid #e6dcc0;border-radius:14px;padding:16px 20px;margin:26px auto}
+.rel-h{font-size:18px;color:#17335c;margin:0 0 10px}
+.rel-row{font-size:14px;line-height:2.1;color:#3f4a5a;margin:0 0 4px}
+.rel-row span{color:#6b7280;font-size:13px;margin-inline-end:6px}
+.rel-row a{color:#17335c;text-decoration:none;border-bottom:1px dotted #b08d3f}
+.rel-inline{font-size:13.5px;line-height:2;color:#4b5563;margin:6px 0 18px;padding:8px 12px;background:#fbfaf6;border:1px dashed #e6dcc0;border-radius:10px}
+.rel-inline span{color:#6b7280;margin-inline-end:6px}
+.rel-inline a{color:#17335c;text-decoration:none;border-bottom:1px dotted #b08d3f}
