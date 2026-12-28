@@ -770,3 +770,10 @@ picture>source{display:none}
 .mabda-box{background:#f7f4ec;border-right:4px solid #17335c;border-radius:10px;padding:16px 20px;margin:14px 0}
 .mabda-box p{margin:0 0 8px;line-height:1.95;font-size:1.02rem}
 .mabda-box p:last-child{margin-bottom:0}
+
+.naqd-meta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:#e3e0d8;border:1px solid #e3e0d8;border-radius:14px;overflow:hidden;margin:0 0 22px;padding:0}
+.naqd-meta>div{background:#fbfaf6;padding:13px 16px;min-width:0}
+.naqd-meta dt{font-size:12.5px;color:#6b7280;margin:0 0 4px}
+.naqd-meta dd{margin:0;font-size:15.5px;font-weight:700;color:#17335c;overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:860px){.naqd-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.naqd-meta{grid-template-columns:1fr}}
