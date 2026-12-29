@@ -160,7 +160,7 @@
 /* تحديث عدادات القائمة وإضافة الأقسام الجديدة */
 (function(){
   function fix(){
-    var map={'١٦ شخصية':'١١٦ شخصية','١٠٠ شخصية':'١١٦ شخصية','٣٥ حكماً':'١١٣٨ حكماً','١٢٤١ حكماً':'١١٣٨ حكماً','٢٤ عملاً':'٧٢ عملاً','٤٤ مادة':'٧٤ مادة'};
+    var map={'١٦ شخصية':'١١٦ شخصية','١٠٠ شخصية':'١١٦ شخصية','٣٥ حكماً':'٢٦٨ حكماً','١٢٤١ حكماً':'٢٦٨ حكماً','١١٣٨ حكماً':'٢٦٨ حكماً','٢٤ عملاً':'٧٢ عملاً','٤٤ مادة':'٥٨٠ مادة','٧٤ مادة':'٥٨٠ مادة','١٠٩٧ مبدأً':'قيد البناء','٧ مواعيد':'٩ مواعيد'};
     [].forEach.call(document.querySelectorAll('.snav-n'),function(s){
       var t=(s.textContent||'').trim();
       if(map[t]) s.textContent=map[t];
@@ -186,8 +186,8 @@
     var maw=nav.querySelector('a[href="mawad.html"]');
     if(maw&&maw.closest('li')) maw.closest('li').parentNode.insertBefore(must,maw.closest('li').nextSibling);
     else if(sep) nav.insertBefore(must,sep); else nav.appendChild(must);
-    var qam=item('/qamus-naqd.html','قاموس مبادئ النقض','١٠٩٧ مبدأً');
-    var mwd=item('/mawaid.html','المواعيد والإجراءات','٧ مواعيد');
+    var qam=item('/qamus-naqd.html','قاموس مبادئ النقض','قيد البناء');
+    var mwd=item('/mawaid.html','المواعيد والإجراءات','٩ مواعيد');
     var nmz=item('/namadhij.html','نماذج وصيغ','٥ نماذج');
     var asl=item('/asila.html','أسئلة شائعة','٧٤ سؤالاً');
     var nq=nav.querySelector('a[href="naqd.html"]');
