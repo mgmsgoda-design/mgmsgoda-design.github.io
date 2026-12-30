@@ -784,3 +784,5 @@ picture>source{display:none}
 .vid-main:hover{background:#0f2444}
 .vid-alt{color:#17335c;text-decoration:none;border:1px solid #cfd6e2;border-radius:10px;padding:8px 12px;font-size:14px;background:#fff}
 .vid-alt:hover{border-color:#b08d3f}
+.vid-grid{grid-template-columns:1fr;gap:16px}
+.vid-card .n{color:#b08d3f}

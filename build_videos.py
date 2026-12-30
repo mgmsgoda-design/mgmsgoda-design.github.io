@@ -23,7 +23,7 @@ def card(v):
             + (f'<span class="n">{tag}</span>' if tag else '')
             + f'<h3>{t}</h3><p>{d}</p><p class="vid-links">{links}</p></article>')
 
-block = '<div class="cards">\n' + '\n'.join(card(v) for v in data) + '\n</div>'
+block = '<div class="cards vid-grid">\n' + '\n'.join(card(v) for v in data) + '\n</div>'
 p = os.path.join(ROOT, 'videos.html')
 s = open(p, encoding='utf-8').read()
 s2, n = re.subn(r'(<!-- videos:start -->).*?(<!-- videos:end -->)',
