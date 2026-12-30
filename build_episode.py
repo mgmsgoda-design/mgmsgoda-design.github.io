@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """يبني صفحة حلقة من episode_template.html + episodes/<slug>.json
-ويضيفها في sitemap.xml وفي assets/search-index.json
+ويضيفها في assets/search-index.json ويعيد بناء sitemap من الملفات
 التشغيل: python3 build_episode.py episodes/m336-nasb.json
 """
 import json, os, re, sys, html
@@ -73,7 +73,7 @@ def render(data):
              "inLanguage": "ar", "url": url,
              "mainEntityOfPage": url,
              "about": {"@type": "Legislation", "name": data['article_law'], "legislationIdentifier": data['article_no']},
-             "publisher": {"@type": "Person", "name": "محمد جوده", "url": BASE + "/index.html"}},
+             "publisher": {"@type": "Person", "name": "محمد جودة سليمان", "url": BASE + "/index.html"}},
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "فيديو", "item": BASE + "/videos.html"},
                 {"@type": "ListItem", "position": 2, "name": data['crumb'], "item": url}]},
@@ -103,12 +103,10 @@ def render(data):
     assert not left, 'unfilled tokens: %s' % left
     open('episodes/%s.html' % slug, 'w', encoding='utf-8').write(out)
 
-    # sitemap
-    sm = open('sitemap.xml', encoding='utf-8').read()
-    loc = '<url><loc>%s</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>' % url
-    if url not in sm:
-        sm = sm.replace('</urlset>', loc + '\n</urlset>')
-        open('sitemap.xml', 'w', encoding='utf-8').write(sm)
+    # sitemap: بيتولّد من ملفات الموقع نفسها (index + ملفات فرعية)
+    import subprocess
+    subprocess.run([sys.executable, 'build_sitemap.py'], check=True,
+                   stdout=subprocess.DEVNULL)
 
     # search index
     si = json.load(open('assets/search-index.json', encoding='utf-8'))
@@ -116,8 +114,7 @@ def render(data):
     si.insert(0, {"u": "/episodes/%s.html" % slug, "t": data['title'], "h": data['h1'],
                   "d": data['meta_desc'], "k": data.get('keywords', ''), "s": "فيديو"})
     json.dump(si, open('assets/search-index.json', 'w', encoding='utf-8'), ensure_ascii=False)
-    print('wrote episodes/%s.html (%d bytes), sitemap ok, search-index %d' % (
-        slug, len(out), len(si)))
+    print('wrote episodes/%s.html (%d bytes), search-index %d' % (slug, len(out), len(si)))
 
 if __name__ == '__main__':
     render(json.load(open(sys.argv[1], encoding='utf-8')))
