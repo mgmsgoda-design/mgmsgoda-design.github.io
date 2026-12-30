@@ -11,14 +11,23 @@ data = json.load(open(os.path.join(ROOT, 'assets/videos.json'), encoding='utf-8'
 
 def card(v):
     t = html.escape(v['title']); d = html.escape(v['desc']); tag = html.escape(v.get('tag',''))
-    yt = html.escape(v['youtube'], quote=True)
+    yt = html.escape(v.get('youtube') or '', quote=True)
     sh = v.get('short','')
     rel = v.get('related','')
-    links = f'<a class="vid-main" href="{yt}" target="_blank" rel="noopener">شاهد الحلقة على يوتيوب ↗</a>'
-    if sh:
-        links += f' <a class="vid-alt" href="{html.escape(sh,quote=True)}" target="_blank" rel="noopener">شورت</a>'
-    if rel:
-        links += f' <a class="vid-alt" href="{html.escape(rel,quote=True)}">التفاصيل المكتوبة</a>'
+    ep = v.get('episode','')
+    if ep:
+        # صفحة الحلقة هي الوجهة الأساسية، ويوتيوب جنبها
+        links = f'<a class="vid-main" href="{html.escape(ep,quote=True)}">صفحة الحلقة — النص والشرح</a>'
+        if v.get('youtube'):
+            links += f' <a class="vid-alt" href="{yt}" target="_blank" rel="noopener">يوتيوب ↗</a>'
+        if sh:
+            links += f' <a class="vid-alt" href="{html.escape(sh,quote=True)}" target="_blank" rel="noopener">شورت</a>'
+    else:
+        links = f'<a class="vid-main" href="{yt}" target="_blank" rel="noopener">شاهد الحلقة على يوتيوب ↗</a>'
+        if sh:
+            links += f' <a class="vid-alt" href="{html.escape(sh,quote=True)}" target="_blank" rel="noopener">شورت</a>'
+        if rel:
+            links += f' <a class="vid-alt" href="{html.escape(rel,quote=True)}">التفاصيل المكتوبة</a>'
     return (f'<article class="card vid-card">'
             + (f'<span class="n">{tag}</span>' if tag else '')
             + f'<h3>{t}</h3><p>{d}</p><p class="vid-links">{links}</p></article>')
