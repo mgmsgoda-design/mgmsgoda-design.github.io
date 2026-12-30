@@ -157,49 +157,29 @@
   document.head.appendChild(s);
 })();
 
-/* تحديث عدادات القائمة وإضافة الأقسام الجديدة */
+/* عدادات القائمة — تُولَّد من build_counts.py، لا تُحرَّر يدوياً */
+var SITE_COUNTS={"أدلة عملية": "٧ أدلة", "شرح المواد": "٧٤ مادة", "فلسفة القانون": "٣٩ نصاً", "المنطق والعلوم": "٢٤ مقالاً", "أدب الجريمة والقانون": "٧٢ عملاً", "أبحاث": "٨ أبحاث", "أسئلة شائعة": "٧٤ سؤالاً", "رجال القانون": "١١٦ شخصية", "أحكام محكمة النقض": "٢٦٨ حكماً", "المصطلحات القانونية": "٧٤ مصطلحاً", "المكتبة القانونية": "٣٨٢ قانوناً", "المواعيد والإجراءات": "٩ مواعيد", "نماذج وصيغ": "٥ نماذج", "قاموس مبادئ النقض": "قيد البناء", "التاريخ والقانون": "٨ حقب", "الاتفاقيات الدولية": "١١ اتفاقية", "أخبار قانونية": "٧ أخبار", "فيديو": "١ حلقة"};
 (function(){
   function fix(){
-    var map={'١٦ شخصية':'١١٦ شخصية','١٠٠ شخصية':'١١٦ شخصية','٣٥ حكماً':'٢٦٨ حكماً','١٢٤١ حكماً':'٢٦٨ حكماً','١١٣٨ حكماً':'٢٦٨ حكماً','٢٤ عملاً':'٧٢ عملاً','٤٤ مادة':'٥٨٠ مادة','٧٤ مادة':'٥٨٠ مادة','١٠٩٧ مبدأً':'قيد البناء','٧ مواعيد':'٩ مواعيد'};
-    [].forEach.call(document.querySelectorAll('.snav-n'),function(s){
-      var t=(s.textContent||'').trim();
-      if(map[t]) s.textContent=map[t];
+    [].forEach.call(document.querySelectorAll('.snav-n'),function(sp){
+      var a=sp.parentElement; if(!a) return;
+      var label=a.textContent.replace(sp.textContent,'').trim();
+      if(SITE_COUNTS[label]) sp.textContent=SITE_COUNTS[label];
     });
-    /* عدّاد لأي بند لسه بلا رقم — الأرقام محسوبة من صفحات الموقع نفسها */
-    var extra={'/akhbar.html':'٧ أخبار','/tarikh-qanun.html':'٧ حقب','/itifaqiyat.html':'١١ اتفاقية','/mustalahat.html':'٧٤ مصطلحاً'};
-    Object.keys(extra).forEach(function(href){
-      var a=document.querySelector('.snav-root a[href="'+href+'"]')||document.querySelector('.snav-root a[href="'+href.replace(/^\//,'')+'"]');
-      if(!a||a.querySelector('.snav-n')) return;
-      var s=document.createElement('span'); s.className='snav-n'; s.textContent=extra[href];
-      a.appendChild(s);
-    });
-    var nav=document.querySelector('.snav-root');
-    if(!nav||nav.querySelector('a[href="/tarikh-qanun.html"]')) return;
-    var sep=nav.querySelector('.snav-sep');
-    function item(href,label,count){
+    var extra=['/akhbar.html','/tarikh-qanun.html','/itifaqiyat.html','/mustalahat.html','/qamus-naqd.html','/mawaid.html','/namadhij.html','/asila.html'];
+    var nav=document.querySelector('.snav-root'); if(!nav) return;
+    function item(href,label){
       var li=document.createElement('li');
       var a=document.createElement('a'); a.className='snav-a'; a.href=href; a.textContent=label;
-      if(count){ var s=document.createElement('span'); s.className='snav-n'; s.textContent=count; a.appendChild(s); }
+      if(SITE_COUNTS[label]){var sp=document.createElement('span');sp.className='snav-n';sp.textContent=SITE_COUNTS[label];a.appendChild(sp);}
       li.appendChild(a); return li;
     }
-    var must=item('/mustalahat.html','المصطلحات القانونية','٧٤ مصطلحاً');
-    var maw=nav.querySelector('a[href="mawad.html"]');
-    if(maw&&maw.closest('li')) maw.closest('li').parentNode.insertBefore(must,maw.closest('li').nextSibling);
-    else if(sep) nav.insertBefore(must,sep); else nav.appendChild(must);
-    var qam=item('/qamus-naqd.html','قاموس مبادئ النقض','قيد البناء');
-    var mwd=item('/mawaid.html','المواعيد والإجراءات','٩ مواعيد');
-    var nmz=item('/namadhij.html','نماذج وصيغ','٥ نماذج');
-    var asl=item('/asila.html','أسئلة شائعة','٧٤ سؤالاً');
-    var nq=nav.querySelector('a[href="naqd.html"]');
-    if(nq&&nq.closest('li')){ nq.closest('li').parentNode.insertBefore(qam,nq.closest('li').nextSibling);
-      qam.parentNode.insertBefore(mwd,qam.nextSibling);
-      mwd.parentNode.insertBefore(nmz,mwd.nextSibling);
-      nmz.parentNode.insertBefore(asl,nmz.nextSibling); }
-    else if(sep) nav.insertBefore(qam,sep); else nav.appendChild(qam);
-    var t=item('/tarikh-qanun.html','التاريخ والقانون','٧ حقب');
-    var i=item('/itifaqiyat.html','الاتفاقيات الدولية','١١ اتفاقية');
-    if(sep){ nav.insertBefore(t,sep); nav.insertBefore(i,sep); }
-    else { nav.appendChild(t); nav.appendChild(i); }
+    var sep=nav.querySelector('.snav-sep');
+    if(!nav.querySelector('a[href="/tarikh-qanun.html"]')){
+      var t=item('/tarikh-qanun.html','التاريخ والقانون');
+      var ic=item('/itifaqiyat.html','الاتفاقيات الدولية');
+      if(sep){nav.insertBefore(t,sep);nav.insertBefore(ic,sep);}else{nav.appendChild(t);nav.appendChild(ic);}
+    }
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fix); else fix();
 })();
