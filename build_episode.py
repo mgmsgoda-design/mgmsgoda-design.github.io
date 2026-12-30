@@ -93,7 +93,8 @@ def render(data):
         'ARTICLE_LAW': esc(data['article_law']), 'ARTICLE_TITLE': esc(data['article_title']),
         'ARTICLE_TEXT': esc(data['article_text']), 'ARTICLE_SRC': art_src,
         'EXPLAIN': data['explain_html'], 'PRINCIPLE': esc(data['principle']),
-        'CASE': case, 'CASE_SRC': case_src, 'SOURCES': srcs, 'RELATED': rel,
+        'CASE': case, 'CASE_SRC': case_src,
+        'CASE_NOTE': ('<p class="lib-src-line">%s</p>' % data['case_note']) if data.get('case_note') else '', 'SOURCES': srcs, 'RELATED': rel,
     }
     for k, v in vals.items():
         out = out.replace('{{%s}}' % k, v)
