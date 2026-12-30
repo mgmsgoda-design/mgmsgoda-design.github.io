@@ -57,9 +57,14 @@ def render(data):
     srcs = '\n'.join(one_source(x) for x in data.get('sources', []))
     rel = ' · '.join('<a href="%s">%s</a>' % (r['href'], esc(r['label'])) for r in data.get('related', []))
     art_src = ''
-    if data.get('article_src'):
-        a = data['article_src']
-        art_src = '<a class="art-src" href="%s" target="_blank" rel="noopener">%s ↗</a>' % (a['href'], esc(a['label']))
+    for a in (data.get('article_src') or []):
+        art_src += ('<a class="art-src" href="%s" target="_blank" rel="noopener">%s ↗</a> '
+                    % (a['href'], esc(a['label'])))
+    case_src = ''
+    if data.get('case_src'):
+        c = data['case_src']
+        case_src = ('<p class="lib-src-line"><a class="lib-dl" href="%s" target="_blank" rel="noopener">%s ↗</a></p>'
+                    % (c['href'], esc(c['label'])))
 
     ld = {
         "@context": "https://schema.org",
@@ -88,7 +93,7 @@ def render(data):
         'ARTICLE_LAW': esc(data['article_law']), 'ARTICLE_TITLE': esc(data['article_title']),
         'ARTICLE_TEXT': esc(data['article_text']), 'ARTICLE_SRC': art_src,
         'EXPLAIN': data['explain_html'], 'PRINCIPLE': esc(data['principle']),
-        'CASE': case, 'SOURCES': srcs, 'RELATED': rel,
+        'CASE': case, 'CASE_SRC': case_src, 'SOURCES': srcs, 'RELATED': rel,
     }
     for k, v in vals.items():
         out = out.replace('{{%s}}' % k, v)
